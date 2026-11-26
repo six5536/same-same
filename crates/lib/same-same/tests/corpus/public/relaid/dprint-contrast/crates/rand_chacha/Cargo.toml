@@ -1,0 +1,51 @@
+[package]
+name = "rand_chacha"
+version = "0.9.0"
+authors = [
+	"The Rand Project Developers",
+	"The Rust Project Developers",
+	"The CryptoCorrosion Contributors",
+]
+categories = ["algorithms", "no-std"]
+documentation = "https://docs.rs/rand_chacha"
+edition = "2021"
+homepage = "https://rust-random.github.io/book"
+keywords = ["random", "rng", "chacha"]
+license = "MIT OR Apache-2.0"
+readme = "README.md"
+repository = "https://github.com/rust-random/rand"
+rust-version = "1.63"
+description = """
+ChaCha random number generator
+"""
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = [
+	"--generate-link-to-definition",
+]
+
+[dependencies]
+ppv-lite86 = { version = "0.2.14", default-features = false, features = [
+	"simd",
+] }
+rand_core = { path = "../rand_core", version = "0.9.0" }
+serde = { version = "1.0", features = [
+	"derive",
+], optional = true }
+
+[dev-dependencies]
+rand_core = { path = "../rand_core", version = "0.9.0", features = [
+	"os_rng",
+] }
+# Only to test serde
+serde_json = "1.0"
+
+[features]
+default = ["std"]
+os_rng = ["rand_core/os_rng"]
+std = [
+	"ppv-lite86/std",
+	"rand_core/std",
+]
+serde = ["dep:serde"]

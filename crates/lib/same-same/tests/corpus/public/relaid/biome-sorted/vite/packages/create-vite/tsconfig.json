@@ -1,0 +1,15 @@
+{
+	"compilerOptions": {
+		"allowImportingTsExtensions": true,
+		"module": "preserve",
+		"moduleResolution": "bundler",
+		"noEmit": true,
+		"noUnusedLocals": true,
+		"outDir": "dist",
+		"rootDir": "..", // imports 'packages/vite/rollupLicensePlugin.ts'
+		"skipLibCheck": true,
+		"target": "es2023",
+		"types": ["node"]
+	},
+	"include": ["tsdown.config.ts", "src", "__tests__"]
+}

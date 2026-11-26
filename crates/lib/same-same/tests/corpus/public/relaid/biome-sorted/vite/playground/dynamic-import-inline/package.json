@@ -1,0 +1,12 @@
+{
+	"name": "@vitejs/test-dynamic-import-inline",
+	"private": true,
+	"scripts": {
+		"build": "vite build",
+		"debug": "node --inspect-brk ../../packages/vite/bin/vite",
+		"dev": "vite",
+		"preview": "vite preview"
+	},
+	"type": "module",
+	"version": "0.0.0"
+}

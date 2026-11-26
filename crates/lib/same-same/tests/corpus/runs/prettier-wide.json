@@ -1,0 +1,9 @@
+{
+  "printWidth": 160,
+  "tabWidth": 4,
+  "trailingComma": "all",
+  "quoteProps": "preserve",
+  "objectWrap": "collapse",
+  "proseWrap": "never",
+  "jsxSingleQuote": true
+}

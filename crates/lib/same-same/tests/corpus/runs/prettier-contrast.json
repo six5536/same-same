@@ -1,0 +1,14 @@
+{
+  "printWidth": 40,
+  "useTabs": true,
+  "semi": false,
+  "singleQuote": true,
+  "proseWrap": "always",
+  "trailingComma": "none",
+  "quoteProps": "consistent",
+  "arrowParens": "avoid",
+  "bracketSpacing": false,
+  "singleAttributePerLine": true,
+  "objectWrap": "preserve",
+  "bracketSameLine": true
+}

@@ -1,0 +1,13 @@
+{
+  "sortImports": true,
+  "sortPackageJson": {
+    "sortScripts": true
+  },
+  "sortTailwindcss": {
+    "functions": [
+      "cn",
+      "clsx",
+      "cva"
+    ]
+  }
+}

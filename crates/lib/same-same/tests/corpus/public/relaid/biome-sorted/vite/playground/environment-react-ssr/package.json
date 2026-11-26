@@ -1,0 +1,19 @@
+{
+	"devDependencies": {
+		"@types/react": "^19.3.0",
+		"@types/react-dom": "^19.3.0",
+		"react": "^19.3.1",
+		"react-dom": "^19.3.1",
+		"react-fake-client": "npm:react@^19.3.1",
+		"react-fake-server": "npm:react@^19.3.1"
+	},
+	"name": "@vitejs/test-environment-react-ssr",
+	"private": true,
+	"scripts": {
+		"build": "vite build --app",
+		"dev": "vite",
+		"preview": "vite preview"
+	},
+	"type": "module",
+	"version": "0.0.0"
+}

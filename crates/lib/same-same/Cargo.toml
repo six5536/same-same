@@ -1,0 +1,80 @@
+[package]
+name = "same-same"
+description = "Compares two texts by their meaning, not their layout, so that a formatter's change of layout doesn't read as an edit. Unstable: not for general use yet."
+version.workspace = true
+authors.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+readme = "README.md"
+documentation = "https://docs.rs/same-same"
+keywords = ["compare", "formatter", "layout", "markdown", "json"]
+categories = ["development-tools", "text-processing"]
+include = ["/src", "/README.md", "/LICENSE"]
+
+# docs.rs builds with a nightly toolchain, newer than the Rust 1.98 that
+# `javascript` needs, so it documents every feature, and marks each item with
+# the features that it needs. No public item is of one platform alone, so one
+# target is enough.
+[package.metadata.docs.rs]
+all-features = true
+targets = ["x86_64-unknown-linux-gnu"]
+rustdoc-args = ["--cfg", "docsrs"]
+
+# The measurement of the folder cache, which `mise run measure:cache` runs.
+# The package's include list leaves it out of the published crate.
+[[bench]]
+name = "cache"
+path = "benches/cache/main.rs"
+harness = false
+
+[lints]
+workspace = true
+
+# sokf:begin features
+# Each part of the library is a feature. The feature of a part that needs no
+# dependency of its own, such as the folder cache, is empty.
+# sokf-implements: CMP-16_AC-1
+[features]
+default = ["markdown", "json", "toml", "yaml"]
+# Markdown reads its front matter as YAML.
+# sokf-implements: CMP-16_AC-2
+markdown = ["yaml", "dep:caseless", "dep:comrak", "dep:pulldown-cmark"]
+json = ["dep:jsonc-parser"]
+toml = ["dep:toml_edit"]
+yaml = ["dep:saphyr-parser"]
+# JavaScript, JSX, TypeScript, TSX and declarations, through oxc, which needs
+# Rust 1.98.
+# sokf-implements: CMP-16_AC-3
+# sokf-implements: CMP-18_AC-2
+# sokf-implements: FMT-8_AC-5
+javascript = ["dep:oxc_allocator", "dep:oxc_ast", "dep:oxc_parser", "dep:oxc_span"]
+# The configured formatter and the configured command, normalisers.
+command = ["dep:ignore", "dep:jsonc-parser"]
+# The detection of a project's formatter, which runs it as a configured
+# formatter with the library's settings alone.
+detect = ["command"]
+# The cache in a folder.
+cache = []
+# sokf:end features
+
+[dependencies]
+blake3.workspace = true
+caseless = { workspace = true, optional = true }
+comrak = { workspace = true, optional = true }
+ignore = { workspace = true, optional = true }
+jsonc-parser = { workspace = true, optional = true }
+pulldown-cmark = { workspace = true, optional = true }
+saphyr-parser = { workspace = true, optional = true }
+similar.workspace = true
+toml_edit = { workspace = true, optional = true }
+oxc_allocator = { workspace = true, optional = true }
+oxc_ast = { workspace = true, optional = true }
+oxc_parser = { workspace = true, optional = true }
+oxc_span = { workspace = true, optional = true }
+
+[dev-dependencies]
+proptest.workspace = true
+# The crate itself, so that the tests cover the parts that are off by default.
+same-same = { path = ".", features = ["cache", "command", "detect", "javascript"] }

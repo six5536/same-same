@@ -1,0 +1,9 @@
+{
+	"name": "@vitejs/test-dep-linked-include",
+	"version": "0.0.0",
+	"private": true,
+	"main": "index.mjs",
+	"dependencies": {
+		"react": "19.3.1"
+	}
+}

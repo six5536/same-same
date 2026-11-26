@@ -1,0 +1,29 @@
+[package]
+name = "walkdir"
+version = "2.5.1" # :version
+authors = ["Andrew Gallant <jamslam@gmail.com>"]
+categories = ["filesystem"]
+documentation = "https://docs.rs/walkdir/"
+edition = "2018"
+exclude = ["/ci/*", "/.travis.yml", "/appveyor.yml"]
+keywords = ["directory", "recursive", "walk", "iterator"]
+license = "Unlicense/MIT"
+readme = "README.md"
+repository = "https://github.com/BurntSushi/walkdir"
+description = "Recursively walk a directory."
+
+[badges]
+travis-ci = { repository = "BurntSushi/walkdir" }
+appveyor = { repository = "BurntSushi/walkdir" }
+
+[workspace]
+members = ["walkdir-list"]
+
+[dependencies]
+same-file = "1.0.1"
+
+[target.'cfg(windows)'.dependencies.winapi-util]
+version = "0.1.1"
+
+[dev-dependencies]
+doc-comment = "0.3"

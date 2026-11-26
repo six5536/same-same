@@ -1,0 +1,20 @@
+# The runs of the formatters over the corpora: each run's formatter, the
+# formats that it re-lays, and the named things that its re-layouts can differ
+# in, from what the formatter's settings do. Every run can move a comment. The
+# sorted runs sort imports, keys and classes; Biome's useSortedPackageJson stays
+# off, because Biome 2.6.8 never ends on a package.json with it. dprint sorts
+# the keys of package.json and of Cargo.toml at its defaults, as the re-layouts
+# show, and its imports and exports.
+run	formatter	formats	allow
+prettier-default	prettier	md json yaml js	comment-place
+prettier-contrast	prettier	md json yaml js	comment-place
+prettier-wide	prettier	md json yaml js	comment-place
+prettier-sorted	prettier	md json yaml js	comment-place import-order key-order class-order
+oxfmt-default	oxfmt	md json yaml toml js	comment-place key-order
+oxfmt-contrast	oxfmt	md json yaml toml js	comment-place key-order
+oxfmt-sorted	oxfmt	md json yaml toml js	comment-place import-order key-order class-order
+biome-default	biome	json js	comment-place
+biome-contrast	biome	json js	comment-place
+biome-sorted	biome	json js	comment-place import-order key-order
+dprint-default	dprint	md json yaml toml js	comment-place import-order key-order
+dprint-contrast	dprint	md json yaml toml js	comment-place import-order key-order

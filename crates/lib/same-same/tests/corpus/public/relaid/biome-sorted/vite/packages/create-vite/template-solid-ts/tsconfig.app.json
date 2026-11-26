@@ -1,0 +1,27 @@
+{
+	"compilerOptions": {
+		"allowArbitraryExtensions": true,
+		"allowImportingTsExtensions": true,
+		"erasableSyntaxOnly": true,
+		"jsx": "preserve",
+		"jsxImportSource": "solid-js",
+		"lib": ["ES2023", "DOM"],
+		"module": "esnext",
+		"moduleDetection": "force",
+
+		/* Bundler mode */
+		"moduleResolution": "bundler",
+		"noEmit": true,
+		"noFallthroughCasesInSwitch": true,
+
+		/* Linting */
+		"noUnusedLocals": true,
+		"noUnusedParameters": true,
+		"skipLibCheck": true,
+		"target": "es2023",
+		"tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
+		"types": ["vite/client"],
+		"verbatimModuleSyntax": true
+	},
+	"include": ["src"]
+}

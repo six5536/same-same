@@ -1,0 +1,34 @@
+[package]
+name = "saphyr"
+version = { workspace = true }
+authors = { workspace = true }
+categories = { workspace = true }
+documentation = { workspace = true }
+edition = { workspace = true }
+exclude = [
+	# We don't need the documents.
+	"/documents",
+]
+keywords = { workspace = true }
+license = { workspace = true }
+readme = { workspace = true }
+repository = { workspace = true }
+rust-version = { workspace = true }
+description = { workspace = true }
+
+[features]
+default = ["encoding"]
+encoding = ["dep:encoding_rs"]
+
+[dependencies]
+encoding_rs = { workspace = true, optional = true }
+hashlink = { workspace = true }
+ordered-float = { workspace = true }
+saphyr-parser = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+quickcheck = { workspace = true }
+
+[lints]
+workspace = true

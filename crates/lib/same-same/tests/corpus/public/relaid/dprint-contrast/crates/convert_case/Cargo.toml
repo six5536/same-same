@@ -1,0 +1,25 @@
+[package]
+name = "convert_case"
+version = "0.8.0"
+authors = ["rutrum <dave@rutrum.net>"]
+categories = ["text-processing"]
+edition = "2021"
+keywords = ["casing", "case", "string"]
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/rutrum/convert-case"
+description = "Convert strings into any case"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[profile.release]
+codegen-units = 1
+lto = true
+panic = "abort"
+
+[features]
+random = ["rand"]
+
+[dependencies]
+rand = { version = "^0.8", optional = true }
+unicode-segmentation = "1.9.0"

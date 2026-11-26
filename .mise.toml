@@ -1,0 +1,10 @@
+# The project's own tasks and tools, beside those that the packs supply in
+# .config/mise/conf.d/.
+
+# The measurement of the folder cache's design, on this machine: the sizes on
+# disk, the lookups, the writes and merges, writer processes at once, torn and
+# killed writes, and the keys of real texts. Pass options after `--`, such as
+# `-- --sizes 1 --corpus DIR`.
+[tasks."measure:cache"]
+description = "Measure the folder cache's design at 1, 4 and 10 million entries"
+run = "cargo bench -p same-same --bench cache --locked --"

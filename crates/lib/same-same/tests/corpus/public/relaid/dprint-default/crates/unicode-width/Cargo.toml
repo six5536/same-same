@@ -1,0 +1,48 @@
+[package]
+name = "unicode-width"
+version = "0.2.3"
+authors = [
+  "kwantam <kwantam@gmail.com>",
+  "Manish Goregaokar <manishsmail@gmail.com>",
+]
+
+categories = [
+  "command-line-interface",
+  "internationalization",
+  "no-std::no-alloc",
+  "text-processing",
+]
+edition = "2021"
+homepage = "https://github.com/unicode-rs/unicode-width"
+keywords = ["text", "width", "unicode"]
+license = "MIT OR Apache-2.0"
+readme = "README.md"
+repository = "https://github.com/unicode-rs/unicode-width"
+rust-version = "1.66"
+description = """
+Determine displayed width of `char` and `str` types
+according to Unicode Standard Annex #11 rules.
+"""
+
+include = [
+  "COPYRIGHT",
+  "LICENSE-MIT",
+  "LICENSE-APACHE",
+  "README.md",
+  "CARGO.toml",
+  "src/**/*.rs",
+  "benches/**/*.rs",
+  "tests/**/*.rs",
+]
+
+[dependencies]
+core = { version = "1.0", package = "rustc-std-workspace-core", optional = true }
+std = { version = "1.0", package = "rustc-std-workspace-std", optional = true }
+
+[features]
+cjk = []
+default = ["cjk"]
+rustc-dep-of-std = ["std", "core"]
+
+# Legacy, now a no-op
+no_std = []

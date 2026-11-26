@@ -1,0 +1,44 @@
+{
+  "name": "create-vite",
+  "version": "9.3.4",
+  "homepage": "https://github.com/vitejs/vite/tree/main/packages/create-vite#readme",
+  "bugs": {
+    "url": "https://github.com/vitejs/vite/issues"
+  },
+  "license": "MIT",
+  "author": "Evan You",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vitejs/vite.git",
+    "directory": "packages/create-vite"
+  },
+  "funding": "https://github.com/vitejs/vite?sponsor=1",
+  "bin": {
+    "create-vite": "index.js",
+    "cva": "index.js"
+  },
+  "files": [
+    "index.js",
+    "template-*/**",
+    "dist"
+  ],
+  "type": "module",
+  "scripts": {
+    "build": "tsdown",
+    "dev": "tsdown --watch",
+    "execute": "node index.js",
+    "prepublishOnly": "npm run build",
+    "typecheck": "tsc"
+  },
+  "devDependencies": {
+    "@clack/prompts": "^1.8.1",
+    "mri": "^1.2.0",
+    "std-env": "^4.3.0",
+    "tinyexec": "^1.3.1",
+    "tsdown": "^0.23.4",
+    "unrun": "^0.3.1"
+  },
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  }
+}

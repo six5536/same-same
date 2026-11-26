@@ -1,0 +1,8 @@
+{
+  "name": "@vitejs/test-optimized-cjs-with-nested-external",
+  "version": "0.0.0",
+  "private": true,
+  "dependencies": {
+    "nested-external": "file:../nested-external"
+  }
+}
